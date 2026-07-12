@@ -1,0 +1,68 @@
+device: "cuda"
+print_timing: False
+
+# LPCG
+depth_scale: 0.001
+score_segments: [0.0, 0.3, 0.7, 1.0]
+
+# LVCD
+unet3d_feat_channels: [64, 128, 256]
+VolumeXYZ: [32, 32, 32]
+voxel_size: 0.006
+contact_family_include_range: 0.08
+MAX_PCD_NUM: 16384
+
+# FSAM
+fsam_size: 's'
+max_object_num: 16
+return_scene_mask: True
+color_feature_dim: 320
+color_proj_dim: 256
+
+# DUAD
+anchor_arrows_path: "cfg/anchor_arrow.npy"
+ratio: 1.0
+centroid_point_num: 64
+with_centorid_head: False
+duad_feature_dim: 256
+ctc_net_input_type: "distance"
+edge_neighbour_size : 7
+CPDN_with_offset: True
+
+max_2d_width: 128 # pixel
+max_3d_width: 100 # mm
+min_3d_width: 10 # mm
+max_friction: 1.2
+
+ctt_conf_thres:    0.35
+app_conf_thres:    0.6
+conf_filter_num:   500
+nms_filter_num:    200
+nms_thresh:        0.5
+nms_mode:          "nms" # "nms_rotated" or "nms" or "random"
+2d_grasp_sample_num : 512
+3d_grasp_sample_num : 64
+ball_query_num:    512
+ball_query_radius: 0.06
+estimat_with_normal: False
+output_estimation: False
+volume_per_batch: 4
+contact_family_num_per_volume: 32
+line_sample_num: 15
+max_pitch: 30
+forbid_pitch_z_threshold: 0.015
+ctt_on_line_sample_num: 64
+
+adaptive_adjuct_ctt_start: False
+adaptive_calc_pitch: False
+modify_depth_by_table: False
+get_mask_by_table: False
+
+# loss weight
+_dist_weight_scaler: 1.0
+_density_weight_scaler: 5.0
+loss_ctt_map_weight: 10.0
+loss_score_map_weight: 0.25
+loss_edge_map_weight: 0.1
+loss_ctt_points_dist_weight: 100
+sdf_weight_mode: 0 # 0: both activated, 1:without visib_score, 2: without dist weight, 3: no weight

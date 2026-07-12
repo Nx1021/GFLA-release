@@ -1,0 +1,75 @@
+device: "cuda"
+batch_size: 4
+num_workers: 2
+persistent_workers: True
+
+shuffle_training: True
+empty_cache: True
+
+start_epoch: 1
+train_flow:
+  0:
+    lr_func: warmup
+    lr:      2e-6
+    cfg:
+  5:
+    lr_func: constant
+    lr:      2e-6
+    cfg:
+  30:
+    lr_func: cosine
+    lr:      2e-6
+    cfg:
+  41:
+# train_flow:
+#   0:
+#     lr_func: constant
+#     lr:      1e-5
+#     cfg:
+#   10:
+#     lr_func: cosine
+#     lr:      1e-5
+#     cfg:
+#   15:
+
+distributed: False
+saving_period: 10
+
+# dataset_path: 'F:/datasets/GraspNet1billion'
+dataset_path: 
+  Grasp1B: 'G:/datasets/GraspNet1billion'
+  Tless:   'G:/datasets/t-less_v2'
+  HB:      'G:/datasets/HB'
+  YCB:     'G:/datasets/ycbv_test_all'
+
+augment:
+  flip_rate: 0.2
+  depth_noise_percentage: 0.01 
+  depth_noise: 5 # 0.000
+  rgb_noise: 10
+  point_noise: 0.002 # mm
+  normal_noise: 0.03 
+  rotate: True
+  flip: True
+#   # flip_rate: 1.0
+#   # rgb_noise: 0
+
+collision_params:
+  finger_width            : 0.01
+  finger_height           : 0.02
+  # collision_threshold     : 0.005
+  collision_threshold     : 0.002
+  fingertip_ext_offset    : 0.005
+  score_threshold         : 0.5
+  approaching_angle_division : 21
+
+WITHOUT_POSTFILTER: False
+
+restore_to_Cam: True
+max_approaching_roll: 1.048942880448592 # (60+0.1) * np.pi / 180
+gripper_offset_candi: [-0.004, 0.000, 0.004, 0.008, 0.012, 0.016]
+# gripper_offset_candi: [0.000, 0.015001, 0.030002, 0.045003, 0.060004]
+WIDTH_ADD: 0.016
+
+ablation:
+  sdf_weight_mode: 0

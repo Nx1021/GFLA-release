@@ -1,0 +1,148 @@
+{
+    "version":  "0.2.0",
+    "configurations":  [
+                           {
+                               "name":  "Python: Current File",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${file}",
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false,
+                               "showReturnValue":  false
+                           },
+                           {
+                               "name":  "Python: CFG Train",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/train.py",
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false
+                           },
+                           {
+                               "name":  "Python: CFG Test Kinect",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/test.py",
+                               "args":  [
+                                            "--camera",
+                                            "kinect",
+                                            "--weight",
+                                            "base_weights\\kinect_best.pth",
+                                            "--output-dir",
+                                            "logs\\test_outputs\\kinect_best"
+                                        ],
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false
+                           },
+                           {
+                               "name":  "Python: CFG Test Realsense",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/test.py",
+                               "args":  [
+                                            "--camera",
+                                            "realsense",
+                                            "--weight",
+                                            "base_weights\\realsense_best.pth",
+                                            "--output-dir",
+                                            "logs\\test_outputs\\realsense_best"
+                                        ],
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false
+                           },
+                           {
+                               "name":  "Python: CFG Eval Accuracy Kinect",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/eval.py",
+                               "args":  [
+                                            "--dataset",
+                                            "grasp1b",
+                                            "--camera",
+                                            "kinect",
+                                            "--dump-folder",
+                                            "logs\\test_outputs\\kinect_best\\results",
+                                            "--scene-start",
+                                            "100",
+                                            "--scene-end",
+                                            "190"
+                                        ],
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false
+                           },
+                           {
+                               "name":  "Python: CFG Eval Accuracy Realsense",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/eval.py",
+                               "args":  [
+                                            "--dataset",
+                                            "grasp1b",
+                                            "--camera",
+                                            "realsense",
+                                            "--dump-folder",
+                                            "logs\\test_outputs\\realsense_best\\results",
+                                            "--scene-start",
+                                            "100",
+                                            "--scene-end",
+                                            "190"
+                                        ],
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false
+                           },
+                           {
+                               "name":  "PowerShell: CFG Eval Accuracy Parallel Kinect",
+                               "type":  "PowerShell",
+                               "request":  "launch",
+                               "script":  "${workspaceFolder}/eval.ps1",
+                               "args":  [
+                                            "-Camera",
+                                            "kinect",
+                                            "-Workers",
+                                            "3"
+                                        ],
+                               "cwd":  "${workspaceFolder}"
+                           },
+                           {
+                               "name":  "PowerShell: CFG Eval Accuracy Parallel Realsense",
+                               "type":  "PowerShell",
+                               "request":  "launch",
+                               "script":  "${workspaceFolder}/eval.ps1",
+                               "args":  [
+                                            "-Camera",
+                                            "realsense",
+                                            "-Workers",
+                                            "3"
+                                        ],
+                               "cwd":  "${workspaceFolder}"
+                           },
+                           {
+                               "name":  "Python: CFG Analyze Eval Kinect",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/eval_analyze.py",
+                               "args":  [
+                                            "--camera",
+                                            "kinect",
+                                            "--eval-result-dir",
+                                            "logs\\test_outputs\\kinect_best\\results\\eval_result"
+                                        ],
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false
+                           },
+                           {
+                               "name":  "Python: CFG Analyze Eval Realsense",
+                               "type":  "debugpy",
+                               "request":  "launch",
+                               "program":  "${workspaceFolder}/eval_analyze.py",
+                               "args":  [
+                                            "--camera",
+                                            "realsense",
+                                            "--eval-result-dir",
+                                            "logs\\test_outputs\\realsense_best\\results\\eval_result"
+                                        ],
+                               "console":  "integratedTerminal",
+                               "justMyCode":  false
+                           }
+                       ]
+}

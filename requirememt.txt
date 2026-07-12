@@ -1,0 +1,35 @@
+# Runtime requirements for CFG train.py / val.py
+# Environment used for this list: Python 3.11, CUDA 12.1, torch 2.3.1+cu121.
+# Only direct project imports are listed; transitive dependencies are intentionally omitted.
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+# Core deep-learning stack
+torch==2.3.1+cu121
+torchvision==0.18.1+cu121
+pytorch3d==0.7.7
+
+# Numeric / geometry / visualization
+numpy==1.26.0
+scipy==1.11.4
+matplotlib==3.8.0
+opencv-contrib-python==4.9.0.80
+open3d==0.18.0
+trimesh==4.4.0
+networkx==3.2.1
+Pillow==10.2.0
+tqdm==4.65.0
+ruamel.yaml==0.17.21
+typing_extensions==4.11.0
+graspnetAPI==1.2.11
+
+# Segmentation / FastSAM path
+ultralytics==8.0.120
+clip==1.0
+
+# GraspNet and local project helper packages
+git+https://github.com/Nx1021/LauncherTemplate.git
+git+https://github.com/Nx1021/DatasetTemplate.git
+
+# Optional: only needed if cfg/config.yaml sets nms_mode: "nms_rotated".
+# mmcv==2.2.0
