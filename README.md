@@ -181,6 +181,29 @@ Only `Grasp1B` is required for the normal GraspNet train/test workflow.
 
 ## 6. Download and Configure Weights
 
+Pretrained weights are provided in the GitHub release:
+
+- [GFLA v1.0.0 release](https://github.com/Nx1021/GFLA-release/releases/tag/v1.0.0)
+
+Download the files and put them under `base_weights/`:
+
+| File | Direct download | Used for |
+| --- | --- | --- |
+| `kinect_best.pth` | [download](https://github.com/Nx1021/GFLA-release/releases/download/v1.0.0/kinect_best.pth) | Kinect CFGNet testing |
+| `realsense_best.pth` | [download](https://github.com/Nx1021/GFLA-release/releases/download/v1.0.0/realsense_best.pth) | RealSense CFGNet testing |
+| `FastSAM-x.pt` | release asset | Default FastSAM segmentation weight |
+| `FastSAM-s.pt` | release asset | Optional smaller FastSAM segmentation weight |
+
+Expected layout:
+
+```text
+base_weights/
+  kinect_best.pth
+  realsense_best.pth
+  FastSAM-x.pt
+  FastSAM-s.pt
+```
+
 There are two types of weights:
 
 ### 6.1 FastSAM Segmentation Weights
@@ -211,7 +234,7 @@ If you put the file somewhere else, update `cfg/weights.yaml`.
 Full CFGNet prediction weights should be placed under:
 
 ```text
-weights/
+base_weights/
 ```
 
 The expected default files used by launch configs are:
